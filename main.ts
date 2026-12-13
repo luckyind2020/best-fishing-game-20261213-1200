@@ -1,3 +1,9 @@
+// Dawnlight Angler — one dawn-to-dusk day of fishing on a mountain lake: cast with aim and
+// power, watch the fish gather under the bobber, strike on the bite, then win the tension
+// fight without snapping the line. Eight species, a catch log and a dockside shop keep the
+// day's worth counted from first light to the sundown grade.
+// This entrypoint hands the static game/ folder and its screenshots to the judge as a dossier.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -38,11 +44,13 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+const entryName = 'Dawnlight Angler';
 try {
   writeFileSync(
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`${entryName}: dossier written to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
